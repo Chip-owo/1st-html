@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 引入 Noto Serif TC 字體 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
+    <title>勾選按鈕顯示圖片</title>
+    <style>
+        /* 使用 Flexbox 將所有內容置中 */
+        body {
+            display: flex;
+            justify-content: center; /* 水平置中 */
+            align-items: center; /* 垂直置中 */
+            min-height: 100vh; /* 避免小螢幕問題 */
+            margin: 0; /* 去除頁面默認邊距 */
+            font-family: 'Noto Serif TC', serif; /* 設定字體 */
+        }
+
+        /* 父容器 */
+        .container {
+            text-align: center; /* 使文字和其他內聯元素置中 */
+        }
+
+        #myImage {
+            display: none; /* 初始隱藏圖片 */
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>看看大帥哥！</h1>
+
+        <p>這是 <i>斜體</i> 文字。</p>
+        <p>這是 <em>強調</em> 文字。</p>
+
+        <form>
+            <label for="name">上面的字：</label>
+            <input type="text" id="name" name="name">
+            <button type="submit">提交</button>
+        </form>
+
+        <p>這是1<br>這是1之2</p>
+        <hr>
+        <p>這是2</p>
+        <p><span style="color: red;">這是紅色的3</span></p>
+
+        <!-- 勾選按鈕 -->
+        <label>
+            <input type="checkbox" id="showImageCheckbox" onclick="toggleImage()"> 顯示圖片
+        </label>
+
+        <!-- 圖片 -->
+        <img id="myImage" src="https://i.imgur.com/sD5FrAh.jpeg" alt="示範圖片">
+    </div>
+
+    <script>
+        // 設定圖片的寬度為變數
+        var imageWidth = 500; // 設定圖片的寬度為 500px
+
+        // 定義 toggleImage 函數來控制圖片顯示或隱藏
+        function toggleImage() {
+            var checkbox = document.getElementById("showImageCheckbox");
+            var image = document.getElementById("myImage");
+
+            // 設定圖片的寬度
+            image.style.width = imageWidth + "px"; //將變數 imageWidth 設定為圖片寬度
+
+            // 根據勾選框是否被勾選來顯示或隱藏圖片
+            if (checkbox.checked) {
+                image.style.display = "block";  // 顯示圖片
+            } else {
+                image.style.display = "none";   // 隱藏圖片
+            }
+        }
+    </script>
+</body>
+</html>
